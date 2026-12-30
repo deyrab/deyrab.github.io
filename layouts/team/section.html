@@ -13,6 +13,10 @@
   <article>{{ with partial "img.html" (dict "src" .Params.photo "size" "700x700") }}<img src="{{ .RelPermalink }}" alt="Portrait of {{ $p.Title }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy">{{ else }}<span></span>{{ end }}
   <div><h2>{{ with .Params.link }}<a href="{{ . }}">{{ $p.Title }}</a>{{ else }}{{ .Title }}{{ end }}</h2><p class="role">{{ .Params.role }}</p><div class="text">{{ .Content }}</div></div></article>{{ end }}
 </section>{{ end }}
+{{ with hugo.Data.collaborators }}
+<section class="wrap collab"><h2>Collaborators</h2>
+  <ul>{{ range . }}{{ $c := . }}<li>{{ with partial "img.html" (dict "src" .photo "size" "500x500") }}<img src="{{ .RelPermalink }}" alt="Portrait of {{ $c.name }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy">{{ end }}{{ if .link }}<a href="{{ .link }}">{{ .name }}</a>{{ else }}<span>{{ .name }}</span>{{ end }}<small>{{ .topic }}</small></li>{{ end }}</ul>
+</section>{{ end }}
 {{ with where $people "Params.status" "past" }}
 <section class="wrap past"><h2>Past members</h2>
   <ul>{{ range sort . "Params.years" "desc" }}{{ $n := .Title }}<li><strong>{{ with .Params.link }}<a href="{{ . }}">{{ $n }}</a>{{ else }}{{ .Title }}{{ end }}</strong><span>{{ .Params.role }}{{ with .Params.years }}, {{ . }}{{ end }}</span><span>{{ .Plain }}</span></li>{{ end }}</ul>
@@ -21,7 +25,4 @@
   <div><h2>{{ .Params.join_title }}</h2><div class="text">{{ $.RenderString (dict "display" "block") .Params.join_text }}</div><p class="mail">{{ hugo.Data.site.email }}</p></div>
   <div>{{ range where (site.GetPage "positions").RegularPages "Params.open" true }}{{ $over := false }}{{ with .Params.deadline }}{{ $over = now.After ((time.AsTime .).AddDate 0 0 1) }}{{ end }}{{ if not $over }}{{ partial "position.html" . }}{{ end }}{{ end }}</div>
 </div></section>
-<section class="wrap collab"><h2>Collaborators</h2>
-  <ul>{{ range hugo.Data.collaborators }}<li>{{ if .link }}<a href="{{ .link }}">{{ .name }}</a>{{ else }}<span>{{ .name }}</span>{{ end }}<small>{{ .topic }}</small></li>{{ end }}</ul>
-</section>
 {{ end }}

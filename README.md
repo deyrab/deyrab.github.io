@@ -48,17 +48,16 @@ To undo a change, open **Commits** on GitHub, find the change and revert it.
 
 ## Connect bastien-s-lemaire.com
 
-Do this once you are happy with the new site.
+The domain is registered with BookMyName (Scaleway) and has to be renewed there. Its DNS is currently run by Hostinger (`ns1.dns-parking.com`), so it must be moved before the Hostinger plan ends.
 
 1. In **GitHub → Settings → Pages → Custom domain**, enter `bastien-s-lemaire.com` and save.
-2. Where the domain's DNS is managed, note down the current records, then:
-   - replace the `A` records for `@` with `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`
-   - remove any `AAAA` records for `@` that point to the old host
-   - set the `CNAME` for `www` to `deyrab.github.io`
-   - leave `MX` and `TXT` records alone (they are for email)
-3. Wait for the change to spread (up to 24 hours), then tick **Enforce HTTPS**.
+2. At BookMyName, use BookMyName's own name servers and create these records:
+   - four `A` records for the domain itself: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - a `CNAME` for `www` to `deyrab.github.io`
+   - mail records only if an address @bastien-s-lemaire.com is in use
+3. Wait for the change to spread (up to 24 hours), then tick **Enforce HTTPS** on GitHub.
 4. Run **Publish website** once more from the **Actions** tab.
-5. Only then cancel the old hosting plan. **Keep renewing the domain name itself.**
+5. Only then let the Hostinger plan end. **Keep renewing the domain itself at BookMyName.**
 
 ## Preview on your own computer (optional)
 

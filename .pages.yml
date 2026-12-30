@@ -103,6 +103,7 @@ content:
         list: true
         fields:
           - { name: name, label: Name, type: string, required: true }
+          - { name: photo, label: Photo, type: image }
           - { name: topic, label: What you work on together, type: string }
           - { name: link, label: Web page, type: string }
 
