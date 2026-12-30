@@ -10,7 +10,7 @@
 <meta property="og:title" content="{{ if .IsHome }}{{ $site.name }}{{ else }}{{ .Title }} · {{ $site.name }}{{ end }}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ .Permalink }}">
-{{- with partial "img.html" (dict "src" (.Params.hero_image | default site.Home.Params.hero_image) "size" "1200x1200") }}
+{{- with partial "img.html" (dict "src" (.Params.hero_image | default site.Home.Params.hero_image) "size" "1200x1200" "format" "jpg") }}
 <meta property="og:image" content="{{ .Permalink }}">{{ end }}
 <link rel="icon" href="{{ "favicon.png" | relURL }}">
 <link rel="preload" href="{{ "fonts/playfair-display-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>

@@ -1,8 +1,7 @@
-{{- /* returns a resized image resource for a path such as /images/photo.jpg, or nothing */ -}}
-{{- $r := "" -}}
-{{- with .src -}}{{- $p := strings.TrimPrefix "/" . -}}{{- with resources.Get $p -}}{{- $r = . -}}{{- end -}}{{- end -}}
+{{- /* returns an image resized to fit "size" and saved as WebP (pass "format" to change that), or nothing */ -}}
+{{- $r := "" -}}{{- $format := .format | default "webp" -}}
+{{- with .src -}}{{- with resources.Get (strings.TrimPrefix "/" .) -}}{{- $r = . -}}{{- end -}}{{- end -}}
 {{- if and $r .size -}}{{- if in (slice "jpeg" "png" "webp") $r.MediaType.SubType -}}
-  {{- $wh := split .size "x" -}}
-  {{- if or (gt $r.Width (int (index $wh 0))) (gt $r.Height (int (index $wh 1))) -}}{{- $r = $r.Fit .size -}}{{- end -}}
+  {{- $r = $r.Fit (printf "%s %s" .size $format) -}}
 {{- end -}}{{- end -}}
 {{- return $r -}}

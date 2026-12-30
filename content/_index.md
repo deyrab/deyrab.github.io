@@ -7,6 +7,10 @@ hero_credit: "© Romain Lamarche"
 photo: /images/bastien-lab.jpg
 photo_alt: "Bastien leaning over a seawater tank in the lab"
 photo_credit: "© Pierre Galliot – Région Normandie"
+video: /videos/cuttlefish-romain-lamarche.mp4
+video_title: "Cuttlefish in the wild"
+video_text: "Filmed by [Romain Lamarche](https://romainlamarche.myportfolio.com/)."
+video_image: /images/cuttlefish-swimming.jpg
 ---
 
 I’m Associate Professor at the University of Caen Normandy and a member of the [CEEC](https://ethos.univ-rennes.fr/) laboratory.

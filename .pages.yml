@@ -146,6 +146,10 @@ content:
           - { name: photo, label: Your photo, type: image }
           - { name: photo_alt, label: Your photo description, type: string }
           - { name: photo_credit, label: Your photo credit, type: string }
+          - { name: video, label: Video file, type: string, description: "Empty this to remove the video." }
+          - { name: video_title, label: Video title, type: string }
+          - { name: video_text, label: Video text, type: string }
+          - { name: video_image, label: Picture before the video plays, type: image }
           - { name: body, label: Introduction, type: rich-text }
       - name: page-research
         label: Research page

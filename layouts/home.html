@@ -14,6 +14,11 @@
     <strong>{{ .Title }}</strong>{{ with .Params.subtitle }}<span>{{ . }}</span>{{ end }}
   </a>{{ end }}
 </section>{{ end }}
+{{ with .Params.video }}
+<section class="film"><div class="wrap">
+  <div><h2>{{ $.Params.video_title }}</h2><p>{{ $.RenderString ($.Params.video_text | default "") }}</p></div>
+  <video controls playsinline preload="none" aria-label="{{ $.Params.video_title }}"{{ with partial "img.html" (dict "src" $.Params.video_image "size" "1280x1280") }} poster="{{ .RelPermalink }}"{{ end }}><source src="{{ strings.TrimPrefix "/" . | relURL }}" type="video/mp4"></video>
+</div></section>{{ end }}
 {{ with (site.GetPage "news").RegularPages.ByDate.Reverse }}
 <section class="wrap latest">
   <h2>Latest news</h2>

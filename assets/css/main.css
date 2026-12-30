@@ -43,6 +43,7 @@ figure{margin:0}figcaption{font-size:14px;margin-top:8px}
 .tiles img{max-height:100%;width:auto;object-fit:contain;transition:transform .3s}.tiles a:hover img{transform:translateY(-6px)}
 .tiles .art img{max-height:clamp(150px,17vw,250px)}
 .tiles strong{font:700 24px/1.25 Playfair,Georgia,serif;margin-bottom:10px;text-wrap:balance}
+.film{background:var(--ink);color:#fff;padding-block:clamp(48px,6vw,88px)}.film .wrap{display:grid;grid-template-columns:1fr 2.4fr;gap:32px 56px;align-items:center}.film p{margin:14px 0 0}.film a{color:#f6b48f}.film video{width:100%;aspect-ratio:16/9;display:block;background:#000}
 .latest{display:grid;grid-template-columns:1fr 2fr;gap:24px 48px;padding-block:clamp(56px,7vw,96px)}
 .latest div>a{display:grid;grid-template-columns:180px 1fr;gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
 .latest div>a:first-child{padding-top:6px}.latest strong{font-size:20px;line-height:1.35}.latest a:hover strong{text-decoration:underline}.latest p{margin:20px 0 0}
@@ -81,7 +82,7 @@ footer .mail{font-size:clamp(18px,2.2vw,24px);color:#f6b48f;overflow-wrap:anywhe
 @media(max-width:760px){
 body{font-size:17px}.lead{font-size:18px}
 .top{position:static;flex-direction:column;align-items:flex-start;padding-block:12px 4px}.top nav{gap:0;width:100%;justify-content:space-between}.top nav a{font-size:15px;padding:10px 0}
-.intro,.latest,.question,.project,.join .wrap,.foot{grid-template-columns:1fr}
+.intro,.latest,.film .wrap,.question,.project,.join .wrap,.foot{grid-template-columns:1fr}
 .hero.tall{height:68vh}.hero small{position:absolute;top:12px;bottom:auto;text-shadow:0 1px 3px #000}.hero .wrap{padding-bottom:28px}
 .pubs section,.news article{grid-template-columns:1fr}.latest div>a{grid-template-columns:1fr}
 .project .art,.project:nth-of-type(odd) .art{order:0;min-height:0}.project .art img{max-height:300px}.project .body,.project:nth-of-type(odd) .body{justify-self:start;padding-block:36px 56px}
