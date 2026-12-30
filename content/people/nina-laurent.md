@@ -1,11 +1,8 @@
 ---
-title: "Nina Laurent"
+title: Nina Laurent
 status: current
-role: "Master 2 student"
-years: ""
-photo: "/images/nina-laurent.jpg"
-link: ""
+role: Master 2 student
+photo: /images/nina-laurent.jpg
 draft: false
 ---
-
-Nina will be working on the cuttlefish communication system.
+Nina is studying the communication system of the comme cuttlefish Sepia officinalis. She to do, she combines behavioural, computational and robotic techniques.
