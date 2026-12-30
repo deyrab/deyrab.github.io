@@ -1,0 +1,6 @@
+<article class="position">
+  <h3>{{ .Title }}</h3>
+  <div class="text">{{ .Content }}</div>
+  <dl>{{ with .Params.when }}<div><dt>When</dt><dd>{{ . }}</dd></div>{{ end }}{{ with .Params.where }}<div><dt>Where</dt><dd>{{ . }}</dd></div>{{ end }}{{ with .Params.deadline }}<div><dt>Deadline</dt><dd>{{ (time.AsTime .).Format "2 January 2006" }}</dd></div>{{ end }}{{ with .Params.contact }}<div><dt>Contact</dt><dd>{{ . }}</dd></div>{{ end }}</dl>
+  {{ with .Params.link }}<p><a class="btn" href="{{ . }}">See the full offer</a></p>{{ end }}
+</article>

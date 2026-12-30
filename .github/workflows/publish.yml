@@ -1,0 +1,45 @@
+# Rebuilds and publishes the website each time something changes, and once a day
+# to pick up new ORCID works and Bluesky posts tagged #labnews.
+name: Publish website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 5 * * *"
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Look for new publications and news
+        run: |
+          python3 scripts/sync.py
+          git add content data assets
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Add new publications or news"
+            git pull --rebase && git push
+          fi
+      - id: pages
+        uses: actions/configure-pages@v6
+      - name: Build
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}/
+        run: pipx run hugo==0.172.1 --minify --baseURL "$BASE_URL"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v5

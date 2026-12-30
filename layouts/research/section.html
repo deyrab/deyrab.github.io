@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ partial "hero.html" . }}
+<section class="wrap question"><p>{{ .Params.question }}</p><div class="text">{{ .Content }}</div></section>
+{{ range sort .RegularPages "Params.order" }}
+<section class="project" id="{{ .File.ContentBaseName }}">
+  <div class="art c-{{ .Params.colour | default "white" }}">{{ $p := . }}{{ with partial "img.html" (dict "src" .Params.image "size" "1200x1200") }}<img src="{{ .RelPermalink }}" alt="{{ $p.Params.image_alt }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy">{{ end }}</div>
+  <div class="body"><h2>{{ .Title }}</h2>{{ with .Params.subtitle }}<p class="sub">{{ . }}</p>{{ end }}
+    <div class="text">{{ .Content }}</div>{{ with .Params.funding }}<p class="fund">{{ $p.RenderString . }}</p>{{ end }}</div>
+</section>{{ end }}
+{{ end }}

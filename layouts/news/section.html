@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{ partial "hero.html" . }}
+<div class="wrap news">
+  <div class="text">{{ .Content }}</div>
+  {{ range .RegularPages.ByDate.Reverse }}<article>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+    <div><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>{{ $p := . }}
+    {{ with partial "img.html" (dict "src" .Params.image "size" "1400x1400") }}<img src="{{ .RelPermalink }}" alt="{{ $p.Params.image_alt }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy">{{ end }}
+    <div class="text">{{ .Content }}</div></div>
+  </article>{{ end }}
+</div>
+{{ end }}

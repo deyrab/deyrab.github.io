@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $site := hugo.Data.site }}
+<title>{{ if .IsHome }}{{ $site.name }} · Cuttlefish cognition, behaviour and brain{{ else }}{{ .Title }} · {{ $site.name }}{{ end }}</title>
+<meta name="description" content="{{ if .IsHome }}{{ $site.description }}{{ else }}{{ .Summary | plainify | truncate 155 | default $site.description }}{{ end }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ $site.name }}{{ else }}{{ .Title }} · {{ $site.name }}{{ end }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with partial "img.html" (dict "src" (.Params.hero_image | default site.Home.Params.hero_image) "size" "1200x1200") }}
+<meta property="og:image" content="{{ .Permalink }}">{{ end }}
+<link rel="icon" href="{{ "favicon.png" | relURL }}">
+<link rel="preload" href="{{ "fonts/playfair-display-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- $css := resources.Get "css/main.css" | resources.ExecuteAsTemplate "main.css" . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <a class="brand" href="{{ site.Home.RelPermalink }}">{{ with resources.Get "images/logo.png" }}<img src="{{ (.Resize "x96").RelPermalink }}" alt="" width="54" height="48">{{ end }}<span>{{ $site.name }}</span></a>
+  <nav aria-label="Main">
+    {{- $here := . }}
+    {{- range slice "research" "publications" "news" "team" }}{{ with site.GetPage . }}
+    <a href="{{ .RelPermalink }}"{{ if or (eq $here .) ($here.IsDescendant .) }} aria-current="page"{{ end }}>{{ .Title }}</a>{{ end }}{{ end }}
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<main id="content">
+{{ block "main" . }}{{ end }}
+</main>
+<footer id="contact">
+  <div class="wrap foot">
+    <div>
+      <h2>{{ $site.contact_title }}</h2>
+      <p>{{ $site.contact_text }}</p>
+      <p class="mail">{{ $site.email }}</p>
+    </div>
+    <ul>{{ range $site.links }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}</ul>
+    {{ with resources.Get "images/logo-white.png" }}<img src="{{ (.Resize "x220").RelPermalink }}" alt="" width="123" height="110">{{ end }}
+  </div>
+  <p class="wrap small">© {{ now.Year }} {{ $site.name }}, PhD</p>
+</footer>
+</body>
+</html>

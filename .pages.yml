@@ -1,0 +1,207 @@
+# This file describes the editing forms shown at app.pagescms.org.
+media:
+  input: assets/images
+  output: /images
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+content:
+  - name: news
+    label: News
+    type: collection
+    path: content/news
+    exclude: [_index.md]
+    filename: "{fields.date}-{primary}.md"
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
+      search: [title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: image, label: Picture (optional), type: image }
+      - { name: image_alt, label: Picture description, type: string, description: "One sentence for visitors who can't see the picture." }
+      - { name: draft, label: Hidden, type: boolean, default: false }
+      - { name: bluesky, label: Original post, type: string, hidden: true }
+      - { name: body, label: Text, type: rich-text }
+
+  - name: publications
+    label: Publications
+    type: collection
+    path: content/publications
+    exclude: [_index.md]
+    filename: "{fields.year}-{primary}.md"
+    view:
+      fields: [title, year, journal]
+      primary: title
+      sort: [year, title]
+      search: [title, authors, journal]
+      default: { sort: year, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: authors, label: Authors, type: string, required: true, description: "Like this: Lemaire BS, Vallortigara G" }
+      - { name: journal, label: Journal or conference, type: string, required: true }
+      - { name: year, label: Year, type: number, required: true }
+      - { name: details, label: "Volume, issue, pages", type: string }
+      - { name: link, label: Link, type: string, description: "Preferably the DOI: https://doi.org/..." }
+      - name: category
+        label: Type
+        type: select
+        required: true
+        default: article
+        options: { values: [article, preprint, conference] }
+      - { name: draft, label: Hidden, type: boolean, default: false }
+
+  - name: team-group
+    label: Team
+    type: group
+    items:
+      - name: people
+        label: Team members
+        type: collection
+        path: content/people
+        filename: "{primary}.md"
+        view: { fields: [title, role, status], primary: title, default: { sort: order, order: asc } }
+        fields:
+          - { name: title, label: Name, type: string, required: true }
+          - name: status
+            label: Current or past
+            type: select
+            default: current
+            options: { values: [current, past] }
+          - { name: role, label: Role, type: string }
+          - { name: years, label: Years, type: string, description: "For past members, for example 2025–2026." }
+          - { name: photo, label: Photo, type: image }
+          - { name: link, label: Web page (optional), type: string }
+          - { name: order, label: Order on the page, type: number, default: 10, description: "Smaller numbers come first." }
+          - { name: draft, label: Hidden, type: boolean, default: false }
+          - { name: body, label: Short text, type: rich-text, description: "For past members, just the topic they worked on." }
+      - name: positions
+        label: Open positions
+        type: collection
+        path: content/positions
+        filename: "{year}-{primary}.md"
+        view: { fields: [title, open], primary: title }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: open, label: Still open, type: boolean, default: true, description: "Switch off once the position is filled. It then disappears from the Team page." }
+          - { name: when, label: When, type: string }
+          - { name: where, label: Where, type: string }
+          - { name: deadline, label: Deadline, type: date, description: "The position disappears from the site the day after." }
+          - { name: contact, label: Contact email, type: string, description: "Write [at] instead of @ to limit spam." }
+          - { name: link, label: Link to the offer, type: string }
+          - { name: body, label: Text, type: rich-text }
+      - name: collaborators
+        label: Collaborators
+        type: file
+        path: data/collaborators.yml
+        list: true
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: topic, label: What you work on together, type: string }
+          - { name: link, label: Web page, type: string }
+
+  - name: research
+    label: Research questions
+    type: collection
+    path: content/research
+    exclude: [_index.md]
+    filename: "{primary}.md"
+    view: { fields: [title, order], primary: title, default: { sort: order, order: asc } }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: subtitle, label: Subtitle, type: string }
+      - { name: order, label: Order on the page, type: number, default: 10 }
+      - { name: image, label: Drawing or photo, type: image }
+      - { name: image_alt, label: Picture description, type: string }
+      - name: colour
+        label: Background colour
+        type: select
+        default: sand
+        options: { values: [orange, blue, sand, white] }
+      - { name: funding, label: Funding note, type: text }
+      - { name: draft, label: Hidden, type: boolean, default: false }
+      - { name: body, label: Text, type: rich-text }
+
+  - name: pages
+    label: Page texts
+    type: group
+    items:
+      - name: page-home
+        label: Home page
+        type: file
+        path: content/_index.md
+        fields:
+          - { name: title, label: Big title, type: string, required: true }
+          - { name: tagline, label: Line under the title, type: string }
+          - { name: hero_image, label: Large picture, type: image }
+          - { name: hero_alt, label: Large picture description, type: string }
+          - { name: hero_credit, label: Large picture credit, type: string }
+          - { name: photo, label: Your photo, type: image }
+          - { name: photo_alt, label: Your photo description, type: string }
+          - { name: photo_credit, label: Your photo credit, type: string }
+          - { name: body, label: Introduction, type: rich-text }
+      - name: page-research
+        label: Research page
+        type: file
+        path: content/research/_index.md
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: aliases, label: Old address, type: string, list: true, hidden: true }
+          - { name: question, label: Central question, type: text }
+          - { name: hero_image, label: Large picture, type: image }
+          - { name: hero_alt, label: Picture description, type: string }
+          - { name: hero_credit, label: Picture credit, type: string }
+          - { name: body, label: Introduction, type: rich-text }
+      - name: page-publications
+        label: Publications page
+        type: file
+        path: content/publications/_index.md
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: hero_image, label: Large picture, type: image }
+          - { name: hero_alt, label: Picture description, type: string }
+          - { name: hero_credit, label: Picture credit, type: string }
+          - { name: body, label: Introduction, type: rich-text }
+      - name: page-news
+        label: News page
+        type: file
+        path: content/news/_index.md
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: hero_image, label: Large picture, type: image }
+          - { name: hero_alt, label: Picture description, type: string }
+          - { name: hero_credit, label: Picture credit, type: string }
+          - { name: body, label: Introduction, type: rich-text }
+      - name: page-team
+        label: Team page
+        type: file
+        path: content/team/_index.md
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: hero_image, label: Large picture, type: image }
+          - { name: hero_alt, label: Picture description, type: string }
+          - { name: hero_credit, label: Picture credit, type: string }
+          - { name: body, label: Introduction, type: rich-text }
+          - { name: join_title, label: Join us title, type: string }
+          - { name: join_text, label: Join us text, type: rich-text }
+
+  - name: site
+    label: Contact and links
+    type: file
+    path: data/site.yml
+    fields:
+      - { name: name, label: Your name, type: string, required: true }
+      - { name: description, label: Description for search engines, type: text }
+      - { name: email, label: Email, type: string, required: true, description: "Write [at] instead of @ to limit spam." }
+      - { name: contact_title, label: Contact title, type: string }
+      - { name: contact_text, label: Contact text, type: string }
+      - name: links
+        label: Profile links
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: url, label: Address, type: string }

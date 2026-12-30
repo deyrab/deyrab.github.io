@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article class="wrap single">
+  <p><a href="{{ .Parent.RelPermalink }}">All news</a></p>
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+  <h1>{{ .Title }}</h1>
+  {{ with partial "img.html" (dict "src" .Params.image "size" "1400x1400") }}<img src="{{ .RelPermalink }}" alt="{{ $.Params.image_alt }}" width="{{ .Width }}" height="{{ .Height }}">{{ end }}
+  <div class="text">{{ .Content }}</div>
+</article>
+{{ end }}

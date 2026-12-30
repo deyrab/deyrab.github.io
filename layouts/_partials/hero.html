@@ -1,0 +1,5 @@
+<div class="hero{{ if .IsHome }} tall{{ end }}">
+  {{ with partial "img.html" (dict "src" .Params.hero_image "size" "2000x2000") }}<img src="{{ .RelPermalink }}" alt="{{ $.Params.hero_alt }}" width="{{ .Width }}" height="{{ .Height }}" fetchpriority="high">{{ end }}
+  <div class="wrap"><h1>{{ .Title }}</h1>{{ with .Params.tagline }}<p>{{ . }}</p>{{ end }}</div>
+  {{ with .Params.hero_credit }}<small>{{ . }}</small>{{ end }}
+</div>

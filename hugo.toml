@@ -1,0 +1,32 @@
+# Technical settings. You should not need to touch this file: texts, links and
+# images live in content/, data/ and assets/images/.
+baseURL = "https://bastien-s-lemaire.com/"
+locale = "en"
+title = "Bastien S. Lemaire"
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+buildFuture = true
+
+[outputs]
+home = ["html"]
+section = ["html"]
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[imaging.jpeg]
+quality = 82
+
+# Projects, papers, people and positions appear inside a page, not as pages of their own.
+[[cascade]]
+[cascade.build]
+render = "never"
+[cascade.target]
+path = "/{research,publications}/**"
+kind = "page"
+
+[[cascade]]
+[cascade.build]
+render = "never"
+[cascade.target]
+path = "/{people,positions}{,/**}"

@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{ partial "hero.html" . }}
+<section class="wrap intro">
+  <div class="text lead">{{ .Content }}
+    <p class="links"><a class="btn" href="{{ (site.GetPage "research").RelPermalink }}">See my research</a><a href="{{ (site.GetPage "publications").RelPermalink }}">Publications</a></p>
+  </div>
+  {{ with partial "img.html" (dict "src" .Params.photo "size" "1300x1300") }}<figure><img src="{{ .RelPermalink }}" alt="{{ $.Params.photo_alt }}" width="{{ .Width }}" height="{{ .Height }}"><figcaption>{{ $.Params.photo_credit }}</figcaption></figure>{{ end }}
+</section>
+{{ with (site.GetPage "research").RegularPages }}
+<section class="tiles" aria-label="Research questions">
+  {{ range sort . "Params.order" }}
+  <a class="c-{{ .Params.colour | default "white" }}" href="{{ (site.GetPage "research").RelPermalink }}#{{ .File.ContentBaseName }}">
+    <span class="art">{{ with partial "img.html" (dict "src" .Params.image "size" "800x800") }}<img src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" loading="lazy">{{ end }}</span>
+    <strong>{{ .Title }}</strong>{{ with .Params.subtitle }}<span>{{ . }}</span>{{ end }}
+  </a>{{ end }}
+</section>{{ end }}
+{{ with (site.GetPage "news").RegularPages.ByDate.Reverse }}
+<section class="wrap latest">
+  <h2>Latest news</h2>
+  <div>{{ range first 3 . }}<a href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time><strong>{{ .Title }}</strong></a>{{ end }}
+  <p><a href="{{ (site.GetPage "news").RelPermalink }}">All news</a></p></div>
+</section>{{ end }}
+{{ end }}

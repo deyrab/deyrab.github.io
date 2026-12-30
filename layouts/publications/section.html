@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{ partial "hero.html" . }}
+<div class="wrap pubs">
+  <div class="text">{{ .Content }}</div>
+  {{ $prep := where .RegularPages "Params.category" "preprint" }}
+  {{ with $prep }}<section><h2>Preprints</h2><ul>{{ range sort . "Params.year" "desc" }}{{ template "pub" . }}{{ end }}</ul></section>{{ end }}
+  {{ $years := slice }}{{ range where .RegularPages "Params.category" "!=" "preprint" }}{{ $years = $years | append .Params.year }}{{ end }}
+  {{ range sort (uniq $years) "value" "desc" }}{{ $y := . }}
+  <section><h2>{{ . }}</h2><ul>{{ range where (where $.RegularPages "Params.category" "!=" "preprint") "Params.year" $y }}{{ template "pub" . }}{{ end }}</ul></section>{{ end }}
+</div>
+{{ end }}
+{{ define "pub" }}<li>
+  <h3>{{ with .Params.link }}<a href="{{ . }}">{{ $.Title | markdownify }}</a>{{ else }}{{ .Title | markdownify }}{{ end }}</h3>
+  <p>{{ .Params.authors | htmlEscape | replaceRE `(Lemaire,? B\.? ?S?\.?)` `<b>$1</b>` | safeHTML }}</p>
+  <p class="j"><i>{{ .Params.journal }}</i>{{ with .Params.details }} {{ . }}{{ end }}</p>
+</li>{{ end }}
