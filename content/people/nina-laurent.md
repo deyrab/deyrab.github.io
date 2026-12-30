@@ -1,11 +1,10 @@
 ---
 title: "Nina Laurent"
 status: current
-role: "Master’s student"
+role: "Master 2 student"
 years: ""
 photo: "/images/nina-laurent.jpg"
 link: ""
-order: 20
 draft: false
 ---
 

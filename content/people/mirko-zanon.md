@@ -5,7 +5,6 @@ role: "Postdoctoral researcher"
 years: ""
 photo: "/images/mirko-zanon.jpg"
 link: "https://www.researchgate.net/profile/Mirko-Zanon"
-order: 10
 draft: false
 ---
 

@@ -1,11 +1,10 @@
 ---
 title: "Lalie Vincent"
 status: current
-role: "Student"
+role: "Master 1 student"
 years: ""
 photo: "/images/lalie-vincent.jpg"
 link: ""
-order: 30
 draft: false
 ---
 

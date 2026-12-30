@@ -63,7 +63,7 @@ content:
         type: collection
         path: content/people
         filename: "{primary}.md"
-        view: { fields: [title, role, status], primary: title, default: { sort: order, order: asc } }
+        view: { fields: [title, role, status], primary: title }
         fields:
           - { name: title, label: Name, type: string, required: true }
           - name: status
@@ -71,11 +71,14 @@ content:
             type: select
             default: current
             options: { values: [current, past] }
-          - { name: role, label: Role, type: string }
+          - name: role
+            label: Role
+            type: select
+            description: "People appear on the page in this order of roles."
+            options: { values: [Postdoctoral researcher, Research engineer, PhD student, Master 2 student, Master 1 student, Bachelor student, Intern] }
           - { name: years, label: Years, type: string, description: "For past members, for example 2025–2026." }
           - { name: photo, label: Photo, type: image }
           - { name: link, label: Web page (optional), type: string }
-          - { name: order, label: Order on the page, type: number, default: 10, description: "Smaller numbers come first." }
           - { name: draft, label: Hidden, type: boolean, default: false }
           - { name: body, label: Short text, type: rich-text, description: "For past members, just the topic they worked on." }
       - name: positions

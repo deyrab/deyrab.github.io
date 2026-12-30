@@ -2,10 +2,16 @@
 {{ partial "hero.html" . }}
 <section class="wrap teamintro"><div class="text lead">{{ .Content }}</div></section>
 {{ $people := (site.GetPage "people").RegularPages }}
-{{ with where $people "Params.status" "!=" "past" }}
-<section class="wrap people">{{ range sort . "Params.order" }}{{ $p := . }}
-  <article>{{ with partial "img.html" (dict "src" .Params.photo "size" "700x700") }}<img src="{{ .RelPermalink }}" alt="Portrait of {{ $p.Title }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy">{{ end }}
-  <h2>{{ with .Params.link }}<a href="{{ . }}">{{ $p.Title }}</a>{{ else }}{{ .Title }}{{ end }}</h2><p class="role">{{ .Params.role }}</p><div class="text">{{ .Content }}</div></article>{{ end }}
+{{ $current := where $people "Params.status" "!=" "past" }}
+{{/* People are listed by role, in this order. A role that is not in the list comes last. */}}
+{{ $roles := slice "Postdoctoral researcher" "Research engineer" "PhD student" "Master 2 student" "Master 1 student" "Bachelor student" "Intern" }}
+{{ $sorted := slice }}
+{{ range $roles }}{{ range sort (where $current "Params.role" .) "Title" }}{{ $sorted = $sorted | append . }}{{ end }}{{ end }}
+{{ range where $current "Params.role" "not in" $roles }}{{ $sorted = $sorted | append . }}{{ end }}
+{{ with $sorted }}
+<section class="wrap people">{{ range . }}{{ $p := . }}
+  <article>{{ with partial "img.html" (dict "src" .Params.photo "size" "700x700") }}<img src="{{ .RelPermalink }}" alt="Portrait of {{ $p.Title }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy">{{ else }}<span></span>{{ end }}
+  <div><h2>{{ with .Params.link }}<a href="{{ . }}">{{ $p.Title }}</a>{{ else }}{{ .Title }}{{ end }}</h2><p class="role">{{ .Params.role }}</p><div class="text">{{ .Content }}</div></div></article>{{ end }}
 </section>{{ end }}
 {{ with where $people "Params.status" "past" }}
 <section class="wrap past"><h2>Past members</h2>
